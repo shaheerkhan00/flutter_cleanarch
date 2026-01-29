@@ -20,6 +20,17 @@ class ArticleEntity extends Equatable {
     this.publishedAt,
     this.content,
   });
-
-  List <Object?> get props =>[]
+  //which object properties should be used to determine equality
+  //this will return a list of all the properties of the class
+  @override
+  List<Object?> get props => [
+    id,
+    author,
+    title,
+    description,
+    url,
+    urlToImage,
+    publishedAt,
+    content,
+  ];
 }
