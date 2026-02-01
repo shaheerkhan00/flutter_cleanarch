@@ -39,3 +39,12 @@ class ArticleModel extends ArticleEntity {
     );
   }
 }
+
+class NewsResponse {
+  final List<ArticleModel> articles;
+
+  NewsResponse.fromJson(Map<String, dynamic> json)
+    : articles = (json['articles'] as List)
+          .map((e) => ArticleModel.fromJson(e as Map<String, dynamic>))
+          .toList();
+}
